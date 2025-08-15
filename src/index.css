@@ -1,0 +1,32 @@
+/* src/index.css */
+
+/* Reset básico para consistencia entre navegadores */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  font-family: "Concert One", sans-serif;
+  line-height: 1.6;
+  color: #ecf0f1;
+  background-color: #f0f2f5;
+}
+
+/* Importa los estilos de tus componentes */
+
+
+/* Estilos generales de layout */
+.app-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.main-content {
+  flex-grow: 1;
+  padding-top: 1rem; /* Espacio para el Navbar fijo */
+}

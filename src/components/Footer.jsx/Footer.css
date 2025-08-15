@@ -1,0 +1,94 @@
+/* src/components/Footer/Footer.css */
+
+.footer {
+  background-color: #158fd4; /* Fondo oscuro, similar al navbar */
+  color: white;
+  padding: 2rem 5%; /* Padding general para el footer */
+  text-align: center; /* Centra el texto por defecto */
+  margin-top: auto; /* Empuja el footer hacia abajo si el contenido es corto */
+}
+
+.footer-content {
+  display: flex; /* Usa flexbox para organizar los enlaces y los iconos sociales */
+  flex-wrap: wrap; /* Permite que los elementos se envuelvan a la siguiente línea en pantallas pequeñas */
+  justify-content: space-between; /* Distribuye el espacio entre los grupos (enlaces y sociales) */
+  align-items: center; /* Centra verticalmente los elementos */
+  max-width: 1200px; /* Ancho máximo para el contenido del footer */
+  margin: 0 auto 1.5rem auto; /* Centra el contenido y añade margen inferior */
+  padding-bottom: 1.5rem; /* Padding inferior para separar del copyright */
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1); /* Línea divisoria */
+}
+
+.footer-links {
+  display: flex; /* Usa flexbox para los enlaces individuales */
+  flex-wrap: wrap; /* Permite que los enlaces se envuelvan */
+  gap: 1.5rem; /* Espacio entre los enlaces */
+  justify-content: center; /* Centra los enlaces si se envuelven */
+  flex-grow: 1; /* Permite que los enlaces ocupen el espacio disponible */
+}
+
+.footer-link {
+  color: white;
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: color 0.2s ease-in-out;
+}
+
+.footer-link:hover {
+  color: #ef4444; /* Rojo al pasar el ratón */
+}
+
+.footer-social {
+  display: flex; /* Usa flexbox para los iconos sociales */
+  gap: 1rem; /* Espacio entre los iconos */
+  margin-top: 1rem; /* Margen superior para separar de los enlaces en móviles */
+}
+
+.social-icon {
+  color: white;
+  transition: color 0.2s ease-in-out;
+}
+
+.social-icon:hover {
+  color: #ef4444;
+}
+
+.social-icon svg {
+  width: 1.5rem; /* Tamaño de los iconos SVG */
+  height: 1.5rem;
+}
+
+.footer-copyright {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.7);
+  margin-top: 1.5rem; /* Margen superior para separar del contenido principal del footer */
+}
+
+/* Media Query para pantallas móviles */
+@media (max-width: 768px) {
+  .footer-content {
+    flex-direction: column; /* Apila los enlaces y los iconos social verticalmente */
+    align-items: center; /* Centra los elementos apilados */
+    gap: 1.5rem; /* Espacio entre los grupos apilados */
+    margin-bottom: 1rem; /* Reduce el margen inferior */
+    padding-bottom: 1rem; /* Reduce el padding inferior */
+  }
+
+  .footer-links {
+    flex-direction: column; /* Apila los enlaces individualmente */
+    gap: 0.75rem; /* Menos espacio entre enlaces apilados */
+    width: 100%; /* Ocupa todo el ancho */
+  }
+
+  .footer-link {
+    padding: 0.25rem 0; /* Pequeño padding para los enlaces apilados */
+  }
+
+  .footer-social {
+    margin-top: 0; /* Elimina el margen superior ya que el gap del padre lo maneja */
+  }
+
+  .footer-copyright {
+    margin-top: 1rem; /* Ajusta el margen superior del copyright */
+  }
+}

@@ -1,0 +1,31 @@
+/* src/components/SearchBar/SearchBar.css */
+
+.search-bar-container {
+  width: 100%; /* El contenedor ocupa todo el ancho disponible de su padre */
+  position: relative; /* Es el contexto de posicionamiento para el icono */
+}
+
+.search-input {
+  width: 100%; /* El input ocupa todo el ancho del contenedor */
+  padding: 0.75rem 1rem;
+  padding-right: 2.5rem; /* Deja espacio a la derecha para el icono de búsqueda */
+  border: 1px solid #4a5568;
+  border-radius: 0.5rem;
+  background-color: #f7fafc;
+  color: #2d3748;
+  font-size: 1rem;
+}
+
+.search-input::placeholder {
+  color: #a0aec0;
+}
+
+.search-icon {
+  position: absolute; /* Posiciona el icono de forma absoluta */
+  right: 1rem; /* A 1rem del borde derecho del contenedor */
+  top: 50%; /* A la mitad de la altura del contenedor */
+  transform: translateY(-50%); /* Ajusta hacia arriba para centrado vertical perfecto */
+  color: #4a5568; /* Color del icono */
+  font-size: 1rem; /* Tamaño del icono */
+  pointer-events: none; /* Permite hacer clic a través del icono al input subyacente */
+}

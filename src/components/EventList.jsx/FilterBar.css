@@ -1,0 +1,172 @@
+/* src/components/EventList/FilterBar/FilterBar.css */
+
+.filter-bar {
+  display: flex; /* Usa flexbox para organizar los grupos de filtros y botones */
+  flex-wrap: wrap; /* Permite que los elementos se envuelvan a la siguiente línea en pantallas pequeñas */
+  justify-content: space-between; /* Distribuye el espacio entre los grupos */
+  align-items: center; /* Centra verticalmente los elementos */
+  background-color: white;
+  padding: 1rem 1.5rem;
+  border-radius: 0.75rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  margin-bottom: 2rem; /* Espacio debajo de la barra de filtros */
+  max-width: 100%; /* Mismo ancho que la cuadrícula de cards */
+  margin-left: auto; /* Centra la barra de filtros */
+  margin-right: auto; /* Centra la barra de filtros */
+}
+
+.filter-group {
+  display: flex; /* Usa flexbox para los selectores */
+  align-items: center; /* Centra verticalmente la etiqueta y los selectores */
+  gap: 1rem; /* Espacio entre los elementos del grupo */
+  flex-wrap: wrap; /* Permite que los selectores se envuelvan */
+}
+
+.filter-label {
+  font-size: 0.9rem;
+  font-weight: bold;
+  color: #4a5568;
+  margin-right: 0.5rem;
+}
+
+.filter-select {
+  padding: 0.6rem 1rem;
+  border: 1px solid #cbd5e0;
+  border-radius: 0.5rem;
+  font-size: 0.9rem;
+  color: #2d3748;
+  background-color: #f7fafc;
+  cursor: pointer;
+  appearance: none; /* Elimina los estilos por defecto del navegador */
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  /* Icono de flecha SVG para personalizar el select */
+  background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%234a5568%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13.2-6.2H18.2c-4.1%200-7.9%201.5-10.9%204.4-3%202.9-4.6%206.8-4.6%2010.9%200%204.1%201.6%207.9%204.6%2010.9l128%20127.9c3%203%206.9%204.7%2010.9%204.7s7.9-1.7%2010.9-4.7l128-127.9c3-3%204.7-6.8%204.7-10.9s-1.7-7.9-4.7-10.9z%22%2F%3E%3C%2Fsvg%3E');
+  background-repeat: no-repeat;
+  background-position: right 0.7em top 50%, 0 0;
+  background-size: 0.65em auto, 100%;
+  /* Añadidos para la lista desplegable */
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05); /* Sombra sutil para el select */
+  transition: border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.filter-select:focus {
+  outline: none; /* Elimina el contorno de enfoque por defecto */
+  border-color: #ef4444; /* Borde rojo al enfocar */
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2); /* Sombra de enfoque roja */
+}
+
+
+.filter-buttons {
+  display: flex; /* Usa flexbox para los botones */
+  gap: 0.75rem; /* Espacio entre los botones */
+  flex-wrap: wrap; /* Permite que los botones se envuelvan */
+}
+
+/* Estilos para el contenedor del toggle switch */
+.toggle-switch-container {
+  display: flex;
+  border: 1px solid #cbd5e0;
+  border-radius: 0.5rem;
+  overflow: hidden; /* Asegura que los botones internos respeten el border-radius */
+  margin-right: 0.75rem; /* Espacio a la derecha del toggle */
+}
+
+/* Estilos para los botones dentro del toggle switch */
+.toggle-btn {
+  background-color: #f7fafc;
+  color: #2d3748;
+  padding: 0.6rem 1.2rem;
+  border: none; /* Los botones internos no tienen borde propio */
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out;
+}
+
+.toggle-btn.active {
+  background-color: #ef4444; /* Rojo de Red Bull para el botón activo */
+  color: white;
+  font-weight: bold;
+}
+
+.toggle-btn:hover:not(.active) {
+  background-color: #edf2f7; /* Fondo más claro al pasar el ratón si no está activo */
+}
+
+
+.filter-btn {
+  background-color: #f7fafc;
+  border: 1px solid #cbd5e0;
+  color: #2d3748;
+  padding: 0.6rem 1.2rem;
+  border-radius: 0.5rem;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out;
+}
+
+.filter-btn:hover {
+  background-color: #edf2f7;
+}
+
+.filter-btn.active {
+  background-color: #ef4444; /* Rojo de Red Bull para el botón activo */
+  color: white;
+  border-color: #ef4444;
+}
+
+/* Media Query para pantallas más pequeñas (móviles) */
+@media (max-width: 768px) {
+  .filter-bar {
+    flex-direction: column; /* Apila los grupos verticalmente */
+    align-items: flex-start; /* Alinea los elementos al inicio */
+    padding: 1rem;
+    gap: 1.5rem; /* Más espacio entre los grupos apilados */
+  }
+
+  .filter-group {
+    width: 100%; /* Ocupa todo el ancho disponible */
+    flex-direction: column; /* Apila la etiqueta y los selectores */
+    align-items: flex-start; /* Alinea al inicio */
+    gap: 0.75rem; /* Menos espacio entre los elementos del grupo */
+  }
+
+  .filter-label {
+    margin-right: 0; /* Elimina el margen a la derecha */
+    margin-bottom: 0.25rem; /* Añade un pequeño margen inferior */
+  }
+
+  .filter-select {
+    width: 100%; /* Ocupa todo el ancho disponible */
+  }
+
+  .filter-buttons {
+    width: 100%; /* Ocupa todo el ancho disponible */
+    justify-content: center; /* Centra los botones */
+    gap: 0.5rem; /* Reduce el espacio entre botones */
+  }
+
+  /* Ajustes para el toggle switch en móvil */
+  .toggle-switch-container {
+    width: 100%; /* Ocupa todo el ancho en móvil */
+    margin-right: 0; /* Elimina el margen a la derecha */
+    margin-bottom: 0.75rem; /* Añade un pequeño margen inferior */
+  }
+
+  .toggle-btn {
+    flex-grow: 1; /* Permite que los botones del toggle crezcan para ocupar el espacio */
+    padding: 0.5rem 1rem;
+  }
+
+  .filter-btn {
+    flex-grow: 1; /* Permite que los botones crezcan para ocupar el espacio */
+    padding: 0.5rem 1rem;
+  }
+}
+
+/* Media Query para pantallas muy pequeñas (ajustes adicionales) */
+@media (max-width: 480px) {
+  .filter-buttons {
+    flex-direction: column; /* Apila los botones verticalmente */
+  }
+}

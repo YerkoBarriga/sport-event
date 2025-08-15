@@ -1,0 +1,148 @@
+/* src/components/EventList/EventCard/EventCard.css */
+
+.event-card {
+  background-color: white;
+  border-radius: 0.75rem; /* Bordes más redondeados */
+  overflow: hidden; /* Asegura que la imagen no se salga de los bordes redondeados */
+  box-shadow: 0 6px 6px  rgba(21, 143, 212, 0.8);/* Sombra más pronunciada y suave */
+  display: flex; /* Usa flexbox para el contenido interno de la card */
+  flex-direction: column; /* Por defecto, apila la imagen y el contenido verticalmente */
+  height: 100%; /* Asegura que la card ocupe la altura completa de su celda en la rejilla */
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out; /* Transición suave al pasar el ratón */
+}
+
+.event-card:hover {
+  transform: translateY(-8px); /* Levantamiento más notable al pasar el ratón */
+  box-shadow: 0 12px 25px  rgba(21, 143, 212, 0.8);/* Sombra más grande y oscura */
+}
+
+.event-card-image {
+  width: 100%; /* La imagen ocupa todo el ancho de la card */
+  height: 200px; /* Altura fija para las imágenes de las cards */
+  object-fit: cover; /* Asegura que la imagen cubra el área sin distorsionarse */
+  border-top-left-radius: 0.75rem; /* Bordes redondeados solo en la parte superior */
+  border-top-right-radius: 0.75rem;
+}
+
+.event-card-content {
+  padding: 1.25rem 1.5rem; /* Aumenta el padding interno para más espacio */
+  flex-grow: 1; /* Permite que el contenido crezca y ocupe el espacio restante */
+  display: flex; /* Usa flexbox para organizar el texto dentro de la card */
+  flex-direction: column; /* Apila el texto verticalmente */
+  justify-content: space-between; /* Distribuye el espacio entre los elementos de texto */
+  align-items: flex-start; /* Alinea el texto a la izquierda */
+}
+
+.event-card-category {
+  font-size: 0.9rem; /* Ligeramente más grande */
+  color: #0e4a80;/* Rojo de Red Bull */
+  font-weight: bold;
+  text-transform: uppercase;
+  margin-bottom: 0.6rem; /* Ajusta el margen */
+  letter-spacing: 0.05em; /* Añade un poco de espaciado entre letras */
+}
+
+.event-card-title {
+  font-size: 1.35rem; /* Ligeramente más grande para más impacto */
+  font-weight: bold;
+  color: #1a202c;
+  margin-bottom: 0.85rem; /* Ajusta el margen */
+  line-height: 1.3;
+}
+
+.event-card-date,
+.event-card-location {
+  font-size: 0.95rem; /* Ligeramente más grande */
+  color: #4a5568;
+  margin-bottom: 0.35rem; /* Ajusta el margen */
+}
+
+/* Estilos para el botón "Ver más información" */
+.event-card-details-btn {
+  /* Degradado de Red Bull para un estilo más dinámico */
+  background-color: #0e4a80;
+  
+  color: white;
+  border: none;
+  border-radius: 0.5rem;
+  padding: 0.8rem 1.2rem; /* Aumenta el padding para un botón más robusto */
+  font-size: 1rem; /* Ligeramente más grande */
+  font-weight: bold; /* Texto en negrita */
+  cursor: pointer;
+  margin-top: 1.25rem; /* Más espacio superior para separarlo del texto */
+  align-self: flex-start; /* Alinea el botón a la izquierda dentro del flex column */
+  box-shadow: 0 4px 10px rgba(239, 68, 68, 0.3); /* Sombra sutil para el botón */
+  transition: background 0.3s ease-in-out, transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+  display: flex; /* Para alinear el texto y posible icono */
+  align-items: center;
+  gap: 0.5rem; /* Espacio entre texto y posible icono */
+}
+
+.event-card-details-btn:hover {
+  background: linear-gradient(to right,#53016c, #5D109E); /* Degradado más oscuro al pasar el ratón */
+  transform: translateY(-3px); /* Pequeño levantamiento más pronunciado */
+  box-shadow: 0 6px 20px rgba(21, 143, 212, 0.8); /* Sombra más intensa */
+}
+
+/* Media Query para pantallas más pequeñas (móviles) */
+@media (max-width: 768px) {
+  .event-card {
+    flex-direction: row; /* En móviles, la imagen y el contenido van en fila */
+    align-items: center; /* Centra verticalmente los elementos en la fila */
+    padding: 0.75rem; /* Padding general para la card */
+  }
+
+  .event-card-image {
+    width: 120px; /* Ancho fijo para la imagen en móvil */
+    height: 120px; /* Altura fija para la imagen en móvil */
+    border-radius: 0.5rem; /* Bordes redondeados completos para la imagen */
+    margin-right: 1rem; /* Espacio a la derecha de la imagen */
+    flex-shrink: 0; /* Evita que la imagen se encoja */
+  }
+
+  .event-card-content {
+    padding: 0; /* Elimina el padding interno ya que la card ya tiene padding */
+    justify-content: center; /* Centra el contenido de texto verticalmente */
+  }
+
+  .event-card-category {
+    font-size: 0.8rem;
+    margin-bottom: 0.2rem;
+  }
+
+  .event-card-title {
+    font-size: 1.05rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .event-card-date,
+  .event-card-location {
+    font-size: 0.75rem;
+  }
+
+  .event-card-details-btn {
+    padding: 0.6rem 0.8rem; /* Reduce el padding del botón en móvil */
+    font-size: 0.85rem;
+    margin-top: 0.75rem; /* Ajusta el margen superior */
+  }
+}
+
+/* Media Query para pantallas muy pequeñas (ajustes adicionales) */
+@media (max-width: 480px) {
+  .event-card {
+    flex-direction: column; /* Vuelve a apilar en pantallas muy pequeñas si es necesario */
+    text-align: center; /* Centra el texto */
+  }
+
+  .event-card-image {
+    width: 100%; /* Imagen ocupa todo el ancho */
+    height: 180px; /* Altura un poco mayor */
+    margin-right: 0; /* Elimina el margen a la derecha */
+    margin-bottom: 0.75rem; /* Añade margen inferior */
+    border-radius: 0.75rem 0.75rem 0 0; /* Redondea solo la parte superior */
+  }
+
+  .event-card-details-btn {
+    align-self: center; /* Centra el botón en la vista de columna */
+  }
+}

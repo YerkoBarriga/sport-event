@@ -1,0 +1,48 @@
+/* src/components/EventList/EventList.css */
+
+.athlete-list-section {
+  padding: 2rem 5%; /* Padding alrededor de toda la sección */
+  background-color: #f0f2f5; /* Fondo claro para la sección */
+}
+
+.athlete-section-title {
+  font-size: 2rem; /* Tamaño del título de la sección */
+  font-weight: bold;
+  color: #1a202c;
+  margin-bottom: 1.5rem; /* Espacio debajo del título */
+  text-align: left; /* Centra el título */
+}
+
+.athlete-cards-grid {
+  display: grid; /* Convierte el contenedor en una rejilla */
+  /* Define columnas responsivas: tantas como quepan, con un mínimo de 300px y un máximo de 1fr */
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem; /* Espacio entre las cards (filas y columnas) */
+  max-width: 100%; /* Ancho máximo de la cuadrícula para centrarla */
+  margin: 0 auto; /* Centra la cuadrícula en la página */
+}
+
+/* Media Query para pantallas de tabletas (columnas más flexibles) */
+@media (max-width: 1024px) {
+  .athlete-cards-grid {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Ajusta el min-width */
+    gap: 1.25rem;
+  }
+}
+
+/* Media Query para pantallas móviles */
+@media (max-width: 768px) {
+  .athlete-list-section {
+    padding: 1.5rem 1rem; /* Reduce el padding en móviles */
+  }
+
+  .athlete-section-title {
+    font-size: 1.75rem; /* Reduce el tamaño del título */
+    margin-bottom: 1rem;
+  }
+
+  .athlete-cards-grid {
+    grid-template-columns: 1fr; /* En móviles, las cards se apilan verticalmente */
+    gap: 1rem; /* Reduce el espacio entre las cards apiladas */
+  }
+}

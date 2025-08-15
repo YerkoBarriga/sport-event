@@ -1,0 +1,34 @@
+.login-social-login {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.login-social-login button {
+  flex: 1;
+  padding: 0.75rem;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: background-color 0.3s ease;
+}
+
+.google-login-btn {
+  background-color: #db4437;
+  color: white;
+}
+
+.google-login-btn:hover {
+  background-color: #c1351d;
+}
+
+.facebook-login-btn {
+  background-color: #3b5998;
+  color: white;
+}
+
+.facebook-login-btn:hover {
+  background-color: #224796;
+}

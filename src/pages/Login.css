@@ -1,0 +1,51 @@
+.error {
+  color: #d32f2f; /* rojo profesional */
+  font-size: 0.9rem;
+  margin-top: -10px;
+  margin-bottom: 1rem;
+  font-weight: 500;
+}
+.actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.actions button {
+  background: none;
+  border: none;
+  color: #5D109E;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.actions button:hover {
+  text-decoration: underline;
+}
+
+.actions a {
+  color: #5D109E;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.actions a:hover {
+  text-decoration: underline;
+}
+.login-btn {
+  width: 100%;
+  padding: 0.75rem;
+  background-color: #5D109E;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.login-btn:hover {
+  background-color: #4c0d80;
+}
