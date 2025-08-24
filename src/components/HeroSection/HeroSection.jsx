@@ -39,8 +39,6 @@ function HeroSection({backgroundImage, title , description}) {
                 delay: 20,
               }}
           />
-
-    
         </p>
       </div>
     </section>

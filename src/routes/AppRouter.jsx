@@ -8,10 +8,6 @@ import {imageAtletasCard} from '../utils/imageAtletasCard.js';
 function AppRouter({ events }) {
 
 
-
-
-  console.log(imageAtletasCard); // Verifica que las imágenes se importen correctamente
-    // array de objetos de eventos
   const eventos = [
      {
       id: 1,

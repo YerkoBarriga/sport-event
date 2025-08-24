@@ -1,0 +1,139 @@
+/* 🧱 Contenedor principal */
+.brand-slider-wrapper {
+  max-width: 1300px;
+  width: 100%;
+  margin: 2rem auto;
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+  background-color: white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+
+/* =============================
+   Título
+============================= */
+.brand-slider-title {
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 600;
+  color: #010101;
+}
+
+/* =============================
+   Fade en los lados
+============================= */
+.brand-slider-container {
+  overflow: hidden;
+  position: relative;
+  padding: 2rem 0;
+}
+
+.brand-slider-container::before,
+.brand-slider-container::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 80px;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.brand-slider-container::before {
+  left: 0;
+  background: linear-gradient(to right, white, rgba(255, 255, 255, 0));
+}
+
+.brand-slider-container::after {
+  right: 0;
+  background: linear-gradient(to left, white, rgba(255, 255, 255, 0));
+}
+
+/* =============================
+   Pista del carrusel
+============================= */
+/* 🚂 Track que se desplaza */
+.brand-slider-track {
+  display: flex;
+  width: fit-content;
+  animation: scroll 20s linear infinite;
+}
+
+
+
+/* Pausa al hacer hover */
+.brand-slider-container:hover .brand-slider-track {
+  animation-play-state: paused;
+}
+
+/* =============================
+   Ítems
+============================= */
+/* 🧩 Ítems individuales */
+.brand-slider-item {
+  flex: 0 0 auto;
+  width: 150px;
+  height: 100px;
+  margin-right: 16px; /* Ajusta el espacio entre ítems si lo deseas */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* =============================
+   Imágenes
+============================= */
+.brand-slider-item img {
+  width: 100%;
+  height: 70px;
+  border-radius: 20px;
+  object-fit: contain;
+  opacity: 0.85;
+  transition: opacity 0.4s ease-in-out;
+}
+
+.brand-slider-item img:hover {
+  opacity: 1;
+}
+
+/* =============================
+   Nota explicativa
+============================= */
+.brand-slider-note {
+  text-align: center;
+  font-size: 0.9rem;
+  color: #555;
+  margin-top: 1rem;
+}
+
+/* =============================
+   Animación scroll infinita
+============================= */
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* =============================
+   Responsividad
+============================= */
+@media (max-width: 768px) {
+  .brand-slider-title {
+    font-size: 1.5rem;
+  }
+
+  .brand-slider-item {
+    width: 80px;
+  }
+
+  .brand-slider-item img {
+    width: 70px;
+    height: 60px;
+  }
+}
